@@ -1,0 +1,21 @@
+services:
+  mark:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      IRON_SESSION_PASSWORD: ${IRON_SESSION_PASSWORD}
+      MARK_APP_PASSWORD: ${MARK_APP_PASSWORD}
+      GEMINI_API_KEY: ${GEMINI_API_KEY}
+      ELEVENLABS_API_KEY: ${ELEVENLABS_API_KEY}
+      ELEVENLABS_VOICE_ID: ${ELEVENLABS_VOICE_ID}
+      ELEVENLABS_MODEL_ID: ${ELEVENLABS_MODEL_ID:-eleven_flash_v2_5}
+      ELEVENLABS_OUTPUT_FORMAT: ${ELEVENLABS_OUTPUT_FORMAT:-mp3_22050_32}
+      NEWSAPI_KEY: ${NEWSAPI_KEY}
+      DATABASE_URL: file:/data/mark.db
+      MARK_DATA_DIR: /data
+    volumes:
+      - mark_data:/data
+
+volumes:
+  mark_data:
